@@ -1,0 +1,141 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0f0f0f;
+  color: #e8e8e8;
+  width: 260px;
+}
+
+.container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: #fff;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+
+.badge.stopped {
+  background: #1e1e1e;
+  color: #666;
+}
+
+.badge.capturing {
+  background: #0d2e16;
+  color: #4ade80;
+}
+
+.stats {
+  background: #1a1a1a;
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.1s;
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #e8e8e8;
+  color: #000;
+}
+
+.btn-primary.active {
+  background: #4ade80;
+  color: #000;
+}
+
+.btn-primary:not(:disabled):hover {
+  opacity: 0.85;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-secondary {
+  background: #0d2040;
+  color: #60a5fa;
+}
+
+.btn-secondary:not(:disabled):hover {
+  opacity: 0.85;
+}
+
+.btn-ghost {
+  background: #1a1a1a;
+  color: #555;
+  border: 1px solid #2a2a2a;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: #f87171;
+  border-color: #f87171;
+}
+
+.btn-ghost.confirming {
+  color: #f87171;
+  border-color: #f87171;
+}
+
+.hint {
+  font-size: 11px;
+  color: #444;
+  line-height: 1.55;
+}

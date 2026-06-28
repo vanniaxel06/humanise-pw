@@ -1,0 +1,6 @@
+node_modules/
+*.mp4
+*.webm
+*.gif
+graphify-out/
+.env

@@ -1,0 +1,47 @@
+{
+  "name": "humanise-pw",
+  "version": "0.1.0",
+  "description": "Make Playwright browser automation move like a real human",
+  "main": "src/index.js",
+  "bin": {
+    "humanise-analyse": "./cli/analyse.js",
+    "humanise-record": "./cli/record.js"
+  },
+  "scripts": {
+    "analyse": "node cli/analyse.js",
+    "example": "node examples/basic.js"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "human",
+    "mouse",
+    "scraping",
+    "bot-detection",
+    "demo",
+    "recording"
+  ],
+  "author": "Axel Vanni",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/axelvanni/humanise-pw.git"
+  },
+  "homepage": "https://github.com/axelvanni/humanise-pw#readme",
+  "bugs": {
+    "url": "https://github.com/axelvanni/humanise-pw/issues"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "src/",
+    "cli/",
+    "extension/",
+    "profile.json",
+    "README.md"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "version": "1.0",
+  "generated": "2026-06-28",
+  "source": "capture-2026-06-28 (1).json",
+  "sample_size": {
+    "total_events": 27767,
+    "mousemove": 26905,
+    "click": 185,
+    "scroll": 195,
+    "keypress": 367,
+    "pause": 115
+  },
+  "mouse": {
+    "base_speed_px_per_ms": {
+      "mean": 0.952,
+      "std": 1.218
+    },
+    "speed_p50_px_per_ms": 0.549,
+    "speed_p90_px_per_ms": 2.277,
+    "bezier_curviness": {
+      "mean": 0.568,
+      "std": 0.783
+    },
+    "speed_ease_in": {
+      "mean": 0.269,
+      "std": 0.182
+    },
+    "speed_ease_out": {
+      "mean": 0.283,
+      "std": 0.214
+    },
+    "paths_analysed": 579
+  },
+  "click": {
+    "dwell_ms": {
+      "mean": 388,
+      "std": 460,
+      "p10": 73,
+      "p50": 232,
+      "p90": 965,
+      "min": 4,
+      "max": 2760
+    },
+    "post_click_pause_ms": {
+      "mean": 99,
+      "std": 226
+    },
+    "sample_count": 168
+  },
+  "scroll": {
+    "delta_per_gesture_px": {
+      "mean": 412,
+      "std": 178,
+      "p10": 199,
+      "p50": 465,
+      "p90": 599
+    },
+    "duration_ms": {
+      "mean": 399,
+      "std": 101,
+      "p10": 322,
+      "p50": 369,
+      "p90": 540
+    },
+    "overshoot_rate": 0.231,
+    "overshoot_px": {
+      "mean": 40,
+      "std": 20
+    },
+    "direction_ratio": {
+      "down": 0.72,
+      "up": 0.28
+    },
+    "sample_count": 195
+  },
+  "typing": {
+    "base_delay_ms": {
+      "mean": 231,
+      "std": 361
+    },
+    "per_key_offsets": {
+      "Alt": 1970,
+      "t": -42,
+      "Shift": -147,
+      "C": -55,
+      "r": -96,
+      "o": -72,
+      "n": -38,
+      "a": -95,
+      "b": -105,
+      " ": -50,
+      "Backspace": 44,
+      "h": 21,
+      "s": -53,
+      "e": -71,
+      "u": 9,
+      "c": -57,
+      "f": 112,
+      "k": -132,
+      "y": -53,
+      "l": -76,
+      "d": -108,
+      "j": 104,
+      "p": -20,
+      "v": -52,
+      "i": -74
+    },
+    "backspace_rate": 0.084,
+    "sample_count": 367
+  },
+  "pauses": {
+    "page_load_ms": {
+      "mean": 1170,
+      "std": 1529,
+      "p50": 705,
+      "p90": 2659,
+      "sample_count": 49
+    },
+    "section_read_ms": {
+      "mean": 3667,
+      "std": 5501,
+      "p50": 3667,
+      "p90": 13217,
+      "sample_count": 64
+    }
+  }
+}

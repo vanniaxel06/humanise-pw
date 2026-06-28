@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HumanisePW</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <span class="logo">HumanisePW</span>
+      <span id="status-badge" class="badge stopped">Stopped</span>
+    </div>
+
+    <div class="stats">
+      <span id="event-count" class="stat-value">0</span>
+      <span class="stat-label">events captured</span>
+    </div>
+
+    <button id="toggle-btn" class="btn btn-primary">Start Capture</button>
+
+    <div class="actions">
+      <button id="export-btn" class="btn btn-secondary" disabled>Export JSON</button>
+      <button id="clear-btn" class="btn btn-ghost" disabled>Clear</button>
+    </div>
+
+    <p class="hint">Browse normally. Mouse, scroll, and key events are recorded — no page content or URLs.</p>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

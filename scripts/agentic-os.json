@@ -1,0 +1,36 @@
+{
+  "profile": "./profile.json",
+  "resolution": [1440, 900],
+  "speed": 0.6,
+  "output": "./agentic-os-demo.mp4",
+  "steps": [
+    { "action": "navigate", "url": "https://187-127-101-13.sslip.io/" },
+    { "action": "caption", "text": "Agentic OS — autonomous trading agents, 24/7", "duration_ms": 2500 },
+    { "action": "read", "ms": 1500 },
+    { "action": "scroll", "direction": "down", "distance": 320 },
+    { "action": "read", "ms": 1800 },
+    { "action": "scroll", "direction": "up", "distance": 320 },
+    { "action": "read", "ms": 800 },
+
+    { "action": "click", "selector": "a[href='/hermes']" },
+    { "action": "caption", "text": "Live agent status — Vega, Artemis, Archimedes", "duration_ms": 2500 },
+    { "action": "read", "ms": 1500 },
+    { "action": "scroll", "direction": "down", "distance": 400 },
+    { "action": "read", "ms": 1800 },
+
+    { "action": "click", "selector": "a[href='/trades']" },
+    { "action": "caption", "text": "Every trade, logged and timestamped", "duration_ms": 2500 },
+    { "action": "read", "ms": 1500 },
+    { "action": "scroll", "direction": "down", "distance": 400 },
+    { "action": "read", "ms": 1800 },
+
+    { "action": "click", "selector": "a[href='/logs']" },
+    { "action": "caption", "text": "Full agent reasoning — every decision, explained", "duration_ms": 2500 },
+    { "action": "read", "ms": 1500 },
+    { "action": "scroll", "direction": "down", "distance": 300 },
+    { "action": "read", "ms": 1500 },
+
+    { "action": "click", "selector": "a[href='/']" },
+    { "action": "read", "ms": 2000 }
+  ]
+}
