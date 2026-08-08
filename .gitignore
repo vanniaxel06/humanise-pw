@@ -4,3 +4,8 @@ node_modules/
 *.gif
 graphify-out/
 .env
+
+# Private promo/recording scripts + working output (not part of the library)
+scripts/
+sessions/
+promos/

@@ -4,8 +4,8 @@
   "description": "Make Playwright browser automation move like a real human",
   "main": "src/index.js",
   "bin": {
-    "humanise-analyse": "./cli/analyse.js",
-    "humanise-record": "./cli/record.js"
+    "humanise-analyse": "cli/analyse.js",
+    "humanise-record": "cli/record.js"
   },
   "scripts": {
     "analyse": "node cli/analyse.js",
@@ -21,15 +21,15 @@
     "demo",
     "recording"
   ],
-  "author": "Axel Vanni",
+  "author": "Ellipse Studio (https://ellipsestudio.com.au)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/axelvanni/humanise-pw.git"
+    "url": "git+https://github.com/vanniaxel06/humanise-pw.git"
   },
-  "homepage": "https://github.com/axelvanni/humanise-pw#readme",
+  "homepage": "https://github.com/vanniaxel06/humanise-pw#readme",
   "bugs": {
-    "url": "https://github.com/axelvanni/humanise-pw/issues"
+    "url": "https://github.com/vanniaxel06/humanise-pw/issues"
   },
   "peerDependencies": {
     "playwright": ">=1.40.0"

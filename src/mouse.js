@@ -12,7 +12,53 @@ async function getElementCenter(page, selector) {
   };
 }
 
-// speed: multiplier — 1 = normal, 0.3 = slow and clearly visible, 2 = fast
+// Cursor behaviour during reading pauses.
+// 60% chance: slow horizontal sweep as if scanning text across the section.
+// 40% chance: lazy random micro-drift.
+async function idleDrift(page, state, durationMs) {
+  const end = Date.now() + durationMs;
+  const vp = page.viewportSize() ?? { width: 1440, height: 900 };
+
+  if (durationMs > 350 && Math.random() < 0.6) {
+    // Reading sweep — drift right as if scanning a line of text, with ease-in-out
+    const sweepDist = 70 + Math.random() * 110;
+    const targetX = Math.min(vp.width - 80, state.x + sweepDist);
+    const sweepMs = durationMs * 0.72;
+    const steps = Math.max(5, Math.floor(sweepMs / 60));
+
+    for (let i = 0; i < steps && Date.now() < end; i++) {
+      const t = i / steps;
+      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const nx = Math.round(state.x + (targetX - state.x) * eased);
+      const ny = Math.round(state.y + (Math.random() - 0.5) * 2.5);
+      await page.mouse.move(nx, ny);
+      state.x = nx;
+      state.y = ny;
+      await sleep(sweepMs / steps);
+    }
+  }
+
+  // Remaining time: lazy micro-drift
+  while (Date.now() < end) {
+    const wait = 420 + Math.random() * 900;
+    await sleep(Math.min(wait, end - Date.now()));
+    if (Date.now() >= end) break;
+
+    const dx = (Math.random() - 0.5) * 10;
+    const dy = (Math.random() - 0.5) * 7;
+    const nx = Math.round(Math.max(30, Math.min(vp.width  - 30, state.x + dx)));
+    const ny = Math.round(Math.max(30, Math.min(vp.height - 30, state.y + dy)));
+
+    const mx = Math.round((state.x + nx) / 2);
+    const my = Math.round((state.y + ny) / 2);
+    await page.mouse.move(mx, my);
+    await sleep(22 + Math.random() * 32);
+    await page.mouse.move(nx, ny);
+    state.x = nx;
+    state.y = ny;
+  }
+}
+
 async function moveTo(page, targetX, targetY, profile, state, speed = 1) {
   const x0 = state.x, y0 = state.y;
   const dist = Math.sqrt((targetX - x0) ** 2 + (targetY - y0) ** 2);
@@ -23,11 +69,13 @@ async function moveTo(page, targetX, targetY, profile, state, speed = 1) {
     profile.mouse.bezier_curviness.std
   ));
 
-  // Divide by speed so lower speed = slower movement (longer delays)
+  // Per-movement energy — makes some moves feel quick/decisive, others casual
+  const energy = 0.6 + Math.random() * 0.8;
+
   const baseSpeed = Math.max(0.1, Math.min(8, sampleNormal(
     profile.mouse.base_speed_px_per_ms.mean,
     profile.mouse.base_speed_px_per_ms.std
-  ))) * speed;
+  ))) * speed * energy;
 
   const easeIn = Math.max(0.1, Math.min(0.9, sampleNormal(
     profile.mouse.speed_ease_in.mean,
@@ -77,9 +125,27 @@ async function moveTo(page, targetX, targetY, profile, state, speed = 1) {
 
 async function click(page, selector, profile, state, speed = 1) {
   const { x, y } = await getElementCenter(page, selector);
-  console.log(`[humanise-pw] moving to (${x}, ${y}) for "${selector}"`);
+
+  // Capture approach direction before moving (used for overshoot)
+  const fromX = state.x, fromY = state.y;
+
   await moveTo(page, x, y, profile, state, speed);
-  console.log(`[humanise-pw] at target — dwell + click`);
+
+  // Overshoot — arrive slightly past the target then correct back.
+  // Real hands have momentum; they don't stop on a pixel.
+  const overshootRate = profile.mouse?.overshoot_rate ?? 0.23;
+  if (Math.random() < overshootRate) {
+    const dx = x - fromX, dy = y - fromY;
+    const len = Math.sqrt(dx * dx + dy * dy) || 1;
+    const dist = 5 + Math.random() * 14;
+    const ox = Math.round(x + (dx / len) * dist);
+    const oy = Math.round(y + (dy / len) * dist);
+    await page.mouse.move(ox, oy);
+    state.x = ox; state.y = oy;
+    await sleep(30 + Math.random() * 80);
+    await page.mouse.move(x, y);
+    state.x = x; state.y = y;
+  }
 
   const dwellMs = sampleClamped(profile.click.dwell_ms);
   await sleep(dwellMs);
@@ -103,4 +169,4 @@ async function click(page, selector, profile, state, speed = 1) {
   await sleep(postPause);
 }
 
-module.exports = { moveTo, click, getElementCenter };
+module.exports = { moveTo, click, getElementCenter, idleDrift };

@@ -33,11 +33,19 @@ const speed = speedIdx !== -1 ? parseFloat(args[speedIdx + 1]) : (script.speed ?
 const [width, height] = script.resolution ?? [1440, 900];
 const outputFile = path.resolve(script.output ?? 'recording.mp4');
 
+const sessionFile = script.sessionFile ? path.resolve(path.dirname(scriptFile), script.sessionFile) : null;
+if (sessionFile && !fs.existsSync(sessionFile)) {
+  console.error(`Error: sessionFile not found — ${sessionFile}`);
+  console.error(`Run: node cli/save-session.js <login-url> ${sessionFile}`);
+  process.exit(1);
+}
+
 console.log(`\nHumanisePW Record`);
 console.log(`  Script:     ${scriptFile}`);
 console.log(`  Resolution: ${width}×${height}`);
 console.log(`  Speed:      ${speed}x`);
 console.log(`  Output:     ${outputFile}`);
+console.log(`  Session:    ${sessionFile ?? 'none (no pre-auth)'}`);
 console.log(`  Headless:   ${!showBrowser}\n`);
 
 (async () => {
@@ -51,6 +59,7 @@ console.log(`  Headless:   ${!showBrowser}\n`);
       dir: tmpDir,
       size: { width, height },
     },
+    ...(sessionFile ? { storageState: sessionFile } : {}),
   });
 
   const page = await context.newPage();

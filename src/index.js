@@ -1,13 +1,12 @@
 'use strict';
 
 const { loadProfile } = require('./profile');
-const { moveTo, click: mouseClick, getElementCenter } = require('./mouse');
+const { moveTo, click: mouseClick, getElementCenter, idleDrift } = require('./mouse');
 const { scroll: mouseScroll } = require('./scroll');
 const { type: keyboardType } = require('./keyboard');
-const { read: pauseRead, pageLoadPause } = require('./pauses');
+const { pageLoadPause, sampleReadMs } = require('./pauses');
 
-// Inject a visible cursor dot that follows page.mouse.move() synthetic events.
-// Uses a single page.evaluate() so there's no timing gap between style + element.
+// Inject a traditional OS-style arrow cursor that follows page.mouse.move() synthetic events.
 async function injectCursor(page) {
   try {
     await page.evaluate(() => {
@@ -18,33 +17,36 @@ async function injectCursor(page) {
       style.id = '__hpw_style';
       style.textContent = [
         '@keyframes __hpw_ripple{',
-        '0%{transform:translate(-50%,-50%) scale(1);opacity:0.65}',
-        '100%{transform:translate(-50%,-50%) scale(3.2);opacity:0}',
+        '0%{transform:translate(-50%,-50%) scale(1);opacity:0.55}',
+        '100%{transform:translate(-50%,-50%) scale(3.5);opacity:0}',
         '}',
         '#__hpw_cursor{',
-        'position:fixed;width:20px;height:20px;border-radius:50%;',
-        'background:rgba(255,255,255,0.9);',
-        'border:1.5px solid rgba(0,0,0,0.15);',
-        'box-shadow:0 1px 8px rgba(0,0,0,0.32),0 0 0 0.5px rgba(0,0,0,0.07);',
-        'pointer-events:none;z-index:2147483647;',
-        'transform:translate(-50%,-50%);left:50%;top:50%;',
+        'position:fixed;pointer-events:none;z-index:2147483647;',
+        'left:0;top:0;width:18px;height:22px;',
+        'filter:drop-shadow(0 1px 3px rgba(0,0,0,0.55));',
         '}',
         '.__hpw_ripple{',
-        'position:fixed;width:20px;height:20px;border-radius:50%;',
-        'border:1.5px solid rgba(255,255,255,0.75);',
+        'position:fixed;width:18px;height:18px;border-radius:50%;',
+        'border:1.5px solid rgba(0,0,0,0.4);',
         'pointer-events:none;z-index:2147483646;',
-        'animation:__hpw_ripple 0.45s ease-out forwards;',
+        'animation:__hpw_ripple 0.42s ease-out forwards;',
         '}',
       ].join('');
       document.head.appendChild(style);
 
       const el = document.createElement('div');
       el.id = '__hpw_cursor';
+      // Standard OS-style arrow — hotspot is the tip at (1.5, 1.5) in SVG space
+      el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="22" viewBox="0 0 18 22">'
+        + '<path d="M1.5 1.5 L1.5 16.5 L5 12.5 L7.5 19 L10 18 L7.5 11.5 L12.5 11.5 Z" '
+        + 'fill="white" stroke="black" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>'
+        + '</svg>';
       document.body.appendChild(el);
 
       document.addEventListener('mousemove', (e) => {
-        el.style.left = e.clientX + 'px';
-        el.style.top = e.clientY + 'px';
+        // Position so the arrow tip lands exactly at the cursor coordinate
+        el.style.left = (e.clientX - 1.5) + 'px';
+        el.style.top  = (e.clientY - 1.5) + 'px';
       }, { passive: true, capture: true });
     });
   } catch (e) {
@@ -92,7 +94,11 @@ function humanise(page, options = {}) {
     },
 
     async read(baseMs) {
-      await pauseRead(profile, baseMs);
+      const ms = sampleReadMs(profile, baseMs);
+      await Promise.all([
+        idleDrift(page, state, ms),
+        new Promise(r => setTimeout(r, ms)),
+      ]);
     },
 
     async hover(selector) {

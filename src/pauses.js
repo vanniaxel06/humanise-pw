@@ -2,11 +2,14 @@
 
 const { sampleNormal, sleep } = require('./sampler');
 
-async function read(profile, baseMs) {
+function sampleReadMs(profile, baseMs) {
   const mean = baseMs ?? profile.pauses.section_read_ms.mean;
   const std = profile.pauses.section_read_ms.std;
-  const duration = Math.max(200, sampleNormal(mean, std * 0.4));
-  await sleep(duration);
+  return Math.max(200, Math.round(sampleNormal(mean, std * 0.4)));
+}
+
+async function read(profile, baseMs) {
+  await sleep(sampleReadMs(profile, baseMs));
 }
 
 async function pageLoadPause(profile) {
@@ -17,4 +20,4 @@ async function pageLoadPause(profile) {
   await sleep(duration);
 }
 
-module.exports = { read, pageLoadPause };
+module.exports = { read, pageLoadPause, sampleReadMs };
